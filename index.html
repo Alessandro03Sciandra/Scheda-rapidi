@@ -1164,6 +1164,43 @@
       .sessions-grid { grid-template-columns: 1fr; }
     }
 
+    /* ── CALLOUT RISCALDAMENTO (Palestra) ── */
+    .warmup-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      margin: 0.25rem 0 1.5rem;
+      padding: 1rem 1.1rem;
+      background: linear-gradient(135deg, rgba(0,230,118,0.10), rgba(0,230,118,0.04));
+      border: 1px solid rgba(0,230,118,0.3);
+      border-left: 4px solid var(--orange);
+      border-radius: 10px;
+    }
+    .warmup-callout-icon {
+      font-size: 1.6rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .warmup-callout-text {
+      flex: 1;
+      color: var(--text-soft);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .warmup-callout-title {
+      color: var(--orange-light);
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.01em;
+    }
+    .warmup-callout strong { color: var(--text); font-weight: 700; }
+    @media (max-width: 600px) {
+      .warmup-callout { padding: 0.85rem 0.9rem; gap: 0.65rem; }
+      .warmup-callout-icon { font-size: 1.4rem; }
+      .warmup-callout-text { font-size: 0.85rem; }
+    }
+
     .session-card {
       cursor: pointer;
       transition: border-color 0.2s;
@@ -1518,6 +1555,19 @@
       text-transform: uppercase;
       margin: 0 0 0.05rem;
     }
+    .login-hello {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #b9f6ca;
+      letter-spacing: 0.02em;
+      margin: 0 0 0.6rem;
+      opacity: 0;
+      animation: login-hello-in 0.9s ease 0.15s forwards;
+    }
+    @keyframes login-hello-in {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
     .login-title {
       font-size: 1.85rem;
       font-weight: 900;
@@ -1745,6 +1795,7 @@
 
   <div class="login-card" id="loginCard">
     <div class="login-badge"><span class="login-badge-icon" aria-hidden="true"></span></div>
+    <div class="login-hello">Ciao!</div>
     <div class="login-kicker">Guida Rapidità</div>
     <div class="login-title" id="loginTitle" data-text="Area Riservata">Area Riservata</div>
     <div class="login-divider"></div>
@@ -2813,27 +2864,731 @@
       <div class="category-info">
         <div class="category-label">Categoria</div>
         <div class="category-name">Palestra</div>
-        <div class="category-desc">Esercizi di forza, potenza e stabilità — in arrivo</div>
+        <div class="category-desc">Forza, potenza esplosiva e core stability — complemento al lavoro di rapidità</div>
       </div>
       <div class="category-chevron">▾</div>
     </div>
     <div class="category-body">
-      <div class="category-empty">
-        <span class="category-empty-icon">🔧</span>
-        <div class="category-empty-title">Sezione in costruzione</div>
-        <div class="category-empty-desc">
-          Qui arriveranno gli esercizi di <strong>forza, potenza esplosiva e core stability</strong> complementari al lavoro di rapidità.
-        </div>
-        <div class="working-signature">
-          <span class="gear">⚙️</span>
-          <span><strong>Alessandro</strong> sta lavorando per te</span>
-        </div>
-        <div class="working-sub">
-          Programma tagliato su misura — contenuti aggiunti progressivamente.
-        </div>
-      </div>
+
+  <!-- ══ CALLOUT RISCALDAMENTO OBBLIGATORIO ══ -->
+  <div class="warmup-callout">
+    <div class="warmup-callout-icon">🔥</div>
+    <div class="warmup-callout-text">
+      <div class="warmup-callout-title">Prima di iniziare: ~10 min di riscaldamento</div>
+      Apri <strong>sempre</strong> ogni sessione di palestra con <strong>10 minuti di mobilità articolare e attivazione</strong> (cerchi braccia/gambe, torsioni del busto, affondi in camminata, glute bridge). I carichi in palestra stressano molto articolazioni e tendini — partire a freddo è il modo più rapido per infortunarsi.
     </div>
   </div>
+
+  <!-- ══ BASSA INTENSITÀ — CORE & STABILITÀ ══ -->
+  <div class="intensity-block" id="block-palestra-low">
+    <div class="intensity-header" onclick="toggleBlock('block-palestra-low')">
+      <div class="intensity-pill pill-low">🟢 Bassa intensità</div>
+      <div class="intensity-desc">Core, stabilità lombo-pelvica e attivazione — base posturale, ideale all'inizio sessione o nei giorni di scarico</div>
+      <span class="intensity-chevron">▼</span>
+    </div>
+    <div class="ex-grid-wrap">
+    <div class="ex-grid">
+
+      <!-- P1 — ESSENZIALE -->
+      <div class="ex-card low essential" id="ex-pal-plank" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">🧱</div>
+          <div>
+            <div class="ex-name">Plank Frontale + Laterale</div>
+            <div class="ex-sub">Stabilità lombo-pelvica · Core anti-estensione</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Corpo libero</span>
+          <span class="tag">Isometrico</span>
+          <span class="tag">Anti-infortunio</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">3</span></div>
+          <div class="dose-item"><span class="dose-label">Durata</span><span class="dose-val">30–45" frontale + 20–30"/lato</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">45"</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Mantieni <strong>plank frontale</strong> su gomiti per 30–45", poi passa a <strong>plank laterale</strong> 20–30" per lato senza scendere. Corpo in <strong>linea retta</strong> spalle-anche-caviglie, addome contratto, respiro continuo.
+          </div>
+          <div class="ex-essential-note">
+            ⚠️ <strong>Da non saltare mai.</strong> Il core è il cardine della trasmissione di forza nella corsa e nei cambi di direzione. Senza un core stabile, la rapidità "perde watt" e aumenta il rischio di infortuni alla schiena.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Bacino allineato — niente sedere alto né lombare inarcata.</li>
+              <li>Spingi i gomiti contro il pavimento (attiva il dorsale).</li>
+              <li>Plank laterale: fianco mai cadente, anca alta come la spalla.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P2 -->
+      <div class="ex-card low" id="ex-pal-deadbug" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">🪲</div>
+          <div>
+            <div class="ex-name">Dead Bug</div>
+            <div class="ex-sub">Controllo addominale · Dissociazione arti</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Corpo libero</span>
+          <span class="tag">Lento controllato</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">3</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">10/lato</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">45"</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Supino, braccia tese verso l'alto e gambe piegate a 90°. Estendi <strong>braccio destro</strong> sopra la testa e contemporaneamente <strong>gamba sinistra</strong> verso terra — senza toccare. Rientra lento e alterna. La lombare resta <strong>incollata al pavimento</strong>.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Espira mentre estendi, inspira mentre rientri.</li>
+              <li>Se la lombare si stacca, riduci il range delle gambe.</li>
+              <li>Movimento lento — 3 secondi per ripetizione.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P3 -->
+      <div class="ex-card low" id="ex-pal-birddog" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">🐦</div>
+          <div>
+            <div class="ex-name">Bird Dog</div>
+            <div class="ex-sub">Stabilità dinamica · Catena posteriore</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Corpo libero</span>
+          <span class="tag">Equilibrio</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">3</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">10/lato</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">45"</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Posizione quadrupedica. Estendi <strong>braccio destro</strong> avanti e <strong>gamba sinistra</strong> dietro, fino ad allinearli al busto. Mantieni 2", torna e alterna. Bacino fermo come se sopra ci fosse <strong>un bicchier d'acqua</strong>.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Niente rotazioni del bacino — bacino quadrato a terra.</li>
+              <li>L'estensione della gamba parte dal gluteo, non dalla lombare.</li>
+              <li>Sguardo a terra per mantenere il collo allineato.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P4 -->
+      <div class="ex-card low" id="ex-pal-glute-bridge" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">🍑</div>
+          <div>
+            <div class="ex-name">Glute Bridge</div>
+            <div class="ex-sub">Attivazione glutei · Estensione d'anca</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Corpo libero</span>
+          <span class="tag">Pre-allenamento</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">3</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">15</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">30"</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Supino, ginocchia piegate, piedi a terra larghezza bacino. Spingi il bacino in alto fino a formare una <strong>linea retta ginocchia-anche-spalle</strong>. Stringi i glutei in cima per 1", scendi lento. <strong>Non inarcare la lombare</strong> — la spinta arriva dai glutei.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Spingi dai talloni, non dalle punte.</li>
+              <li>Addome attivo per proteggere la lombare.</li>
+              <li>Variante avanzata: glute bridge <strong>monopodalico</strong> (una gamba sollevata).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P5 -->
+      <div class="ex-card low" id="ex-pal-pallof" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">🎯</div>
+          <div>
+            <div class="ex-name">Pallof Press</div>
+            <div class="ex-sub">Anti-rotazione · Core funzionale</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Elastico / Cavo</span>
+          <span class="tag">Anti-rotazione</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">3</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">10/lato</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">45"</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            In piedi di lato a un cavo o elastico ancorato all'altezza del petto. Mani al centro del petto, <strong>estendi le braccia avanti</strong> resistendo alla rotazione che l'elastico produce. Mantieni 2" e rientra. Il tronco <strong>non deve ruotare</strong>.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Piedi larghezza bacino, ginocchia leggermente flesse.</li>
+              <li>Più ti allontani dall'ancoraggio, più aumenta la sfida.</li>
+              <li>Esercizio chiave per i cambi di direzione: allena la resistenza alle forze rotazionali.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+    </div>
+    </div><!-- /ex-grid-wrap -->
+  </div>
+
+  <!-- ══ MEDIA INTENSITÀ — FORZA ARTI INFERIORI ══ -->
+  <div class="intensity-block" id="block-palestra-med">
+    <div class="intensity-header" onclick="toggleBlock('block-palestra-med')">
+      <div class="intensity-pill pill-med">🟡 Media intensità</div>
+      <div class="intensity-desc">Forza fondamentale a carichi sub-massimali — squat, stacchi, affondi: la base per generare velocità</div>
+      <span class="intensity-chevron">▼</span>
+    </div>
+    <div class="ex-grid-wrap">
+    <div class="ex-grid">
+
+      <!-- P6 -->
+      <div class="ex-card med" id="ex-pal-back-squat" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">🏋️</div>
+          <div>
+            <div class="ex-name">Back Squat</div>
+            <div class="ex-sub">Forza fondamentale · Quadricipiti + glutei</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Bilanciere</span>
+          <span class="tag">Rack</span>
+          <span class="tag">Multi-articolare</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">4</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">6–8</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">2–3 min</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Bilanciere appoggiato sul <strong>trapezio</strong> (high bar) o leggermente più basso (low bar). Piedi larghezza spalle, punte leggermente aperte. Scendi <strong>almeno fino al parallelo</strong> (femore parallelo al pavimento) e risali con spinta esplosiva ma controllata. Schiena neutra in tutto il ROM.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Ginocchia in linea con le punte dei piedi — non collassare verso l'interno.</li>
+              <li>Petto alto, sguardo davanti: evita di guardare a terra.</li>
+              <li>Carico: parti col 60–70% del massimale, progredisci di settimana in settimana.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P7 -->
+      <div class="ex-card med" id="ex-pal-rdl" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">⬇️</div>
+          <div>
+            <div class="ex-name">Stacco Rumeno (RDL)</div>
+            <div class="ex-sub">Catena posteriore · Femorali + glutei</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Bilanciere / Manubri</span>
+          <span class="tag">Anti-infortunio</span>
+          <span class="tag">Hinge</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">4</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">8–10</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">2 min</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            In piedi col bilanciere davanti alle cosce. Ginocchia <strong>appena flesse e ferme</strong>. Spingi il <strong>bacino indietro</strong> mantenendo la schiena dritta, scendi finché senti tensione nei femorali (il bilanciere arriva di solito a metà tibia). Risali contraendo i glutei. <strong>Il movimento parte dall'anca, non dalla schiena</strong>.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Il bilanciere scorre lungo le gambe senza staccarsi.</li>
+              <li>Scapole bloccate verso il basso, petto alto.</li>
+              <li>Cruciale per la prevenzione di lesioni ai femorali — tipiche dello scatto.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P8 -->
+      <div class="ex-card med" id="ex-pal-affondi" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">🚶</div>
+          <div>
+            <div class="ex-name">Affondi Camminati con Manubri</div>
+            <div class="ex-sub">Forza monopodale · Equilibrio</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Manubri</span>
+          <span class="tag">Unilaterale</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">3</span></div>
+          <div class="dose-item"><span class="dose-label">Passi</span><span class="dose-val">10/gamba</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">90"</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Manubri lungo i fianchi. Fai un <strong>passo avanti lungo</strong> e scendi finché il ginocchio posteriore <strong>sfiora il pavimento</strong>. Spingi sulla gamba avanti per portarti dritto e avanzare col piede opposto. Continua a camminare per 10 passi per lato.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Busto eretto, addome contratto — niente flessione in avanti.</li>
+              <li>Ginocchio avanti allineato con la punta del piede, mai oltre.</li>
+              <li>Imita la meccanica della corsa: trasferimento di carico diretto.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P9 -->
+      <div class="ex-card med" id="ex-pal-hip-thrust" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">🌉</div>
+          <div>
+            <div class="ex-name">Hip Thrust con Bilanciere</div>
+            <div class="ex-sub">Estensione d'anca massima · Glutei</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Bilanciere</span>
+          <span class="tag">Panca</span>
+          <span class="tag">Sprint-specific</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">4</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">8–10</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">2 min</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Schiena alta appoggiata a una panca, ginocchia piegate, piedi a terra. Bilanciere sull'anca (usa un cuscino o un airex). Spingi i fianchi in alto fino a creare una <strong>linea retta ginocchia-anche-spalle</strong>. Stringi forte i glutei al top per 1". Scendi controllato.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Mento al petto, sguardo verso i piedi: protegge il collo.</li>
+              <li>Tibie verticali al top — se vanno avanti, sposta i piedi più lontano.</li>
+              <li>Il miglior esercizio per l'<strong>accelerazione</strong>: i glutei sono il motore principale dello sprint.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P10 -->
+      <div class="ex-card med" id="ex-pal-stepup" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">🪜</div>
+          <div>
+            <div class="ex-name">Step-Up su Panca con Manubri</div>
+            <div class="ex-sub">Forza monopodale · Spinta verticale</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Manubri</span>
+          <span class="tag">Panca/Box</span>
+          <span class="tag">Unilaterale</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">3</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">8/gamba</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">90"</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Manubri ai fianchi davanti a una panca o box (altezza ~40 cm). Sali appoggiando <strong>solo il piede della gamba lavorante</strong>: la spinta deve venire <strong>esclusivamente</strong> da quella gamba — la gamba di scarico tocca appena. Scendi controllato. Completa tutte le rip da una parte prima di cambiare.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Niente "rimbalzo" dalla gamba di terra — è un imbroglio.</li>
+              <li>Tutto il piede sulla panca, non solo la punta.</li>
+              <li>Trasferimento diretto al gesto del calciatore: spinta esplosiva monopodale.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+    </div>
+    </div><!-- /ex-grid-wrap -->
+  </div>
+
+  <!-- ══ ALTA INTENSITÀ — PLIOMETRIA & ESPLOSIVITÀ ══ -->
+  <div class="intensity-block" id="block-palestra-high">
+    <div class="intensity-header" onclick="toggleBlock('block-palestra-high')">
+      <div class="intensity-pill pill-high">🔴 Alta intensità</div>
+      <div class="intensity-desc">Pliometria e potenza esplosiva — massimo sforzo neuromuscolare, solo a inizio sessione e riposato</div>
+      <span class="intensity-chevron">▼</span>
+    </div>
+    <div class="ex-grid-wrap">
+    <div class="ex-grid">
+
+      <!-- P11 -->
+      <div class="ex-card high" id="ex-pal-box-jump" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">📦</div>
+          <div>
+            <div class="ex-name">Box Jump</div>
+            <div class="ex-sub">Esplosività verticale · Pliometria</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Box / Plinto</span>
+          <span class="tag">Esplosivo</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">4</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">5</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">2 min</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Davanti a un box di altezza progressiva (40–60 cm). Mezzo squat veloce, <strong>caricamento delle braccia</strong> e salto esplosivo sopra il box. Atterra <strong>morbido</strong> con ginocchia flesse, raddrizzati in cima, poi scendi <strong>camminando giù</strong> (mai saltando).
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>L'altezza è secondaria — conta la <strong>qualità del salto</strong>.</li>
+              <li>Atterraggio sui mesopiedi, ginocchia non collassano dentro.</li>
+              <li>Scendere camminando preserva tendini e articolazioni: il box jump non è ginnastica artistica.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P12 -->
+      <div class="ex-card high" id="ex-pal-broad-jump" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">↔️</div>
+          <div>
+            <div class="ex-name">Broad Jump (Salto in Lungo da Fermo)</div>
+            <div class="ex-sub">Esplosività orizzontale · Accelerazione</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Senza attrezzi</span>
+          <span class="tag">Pliometria orizzontale</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">4</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">5</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">90"</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Da fermo, piedi larghezza bacino. Mezzo squat con <strong>swing delle braccia indietro</strong>, poi salta in avanti il più lontano possibile, lanciando le braccia in avanti. Atterra morbido <strong>su entrambi i piedi insieme</strong>. Misura la distanza ogni serie.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Spinta in <strong>diagonale 45°</strong>: né verticale né puramente orizzontale.</li>
+              <li>Atterraggio: ginocchia flesse, bacino indietro, mai rigido.</li>
+              <li>Test diagnostico: la distanza correla con la velocità di accelerazione (10–20 m).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P13 -->
+      <div class="ex-card high" id="ex-pal-bulgarian-jump" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">🦘</div>
+          <div>
+            <div class="ex-name">Bulgarian Split Squat Saltato</div>
+            <div class="ex-sub">Esplosività monopodale · Forza unilaterale</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Panca</span>
+          <span class="tag">Unilaterale</span>
+          <span class="tag">Esplosivo</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">3</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">6/gamba</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">2 min</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Piede posteriore appoggiato su una panca dietro di te, gamba avanti distante ~70 cm. Scendi in <strong>split squat</strong>, poi <strong>salta esplosivamente in verticale</strong> spingendo dalla gamba avanti. Atterra controllato nella posizione di partenza e ripeti. Una gamba alla volta.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Ginocchio avanti allineato col secondo dito del piede.</li>
+              <li>Busto eretto durante tutto il movimento.</li>
+              <li>Riproduce il gesto dello stacco monopodale di una corsa esplosiva.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P14 -->
+      <div class="ex-card high" id="ex-pal-depth-jump" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">⬆️</div>
+          <div>
+            <div class="ex-name">Depth Jump</div>
+            <div class="ex-sub">Stiffness reattiva · Ciclo allungamento-accorciamento</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Box 30–40 cm</span>
+          <span class="tag">Avanzato</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">4</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">4</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">2 min</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Sopra un box di 30–40 cm. <strong>Scendi lasciandoti cadere</strong> (non saltare giù) e appena tocchi terra <strong>rimbalza immediatamente</strong> verso l'alto col minimo tempo di contatto. Il ginocchio si flette pochissimo: cerchi il rimbalzo "elastico", non un nuovo squat.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li><strong>Tempo di contatto a terra &lt;0.25 s</strong>: se affondi troppo, il box è troppo alto.</li>
+              <li>Atterraggio sui mesopiedi/avampiedi, caviglie rigide.</li>
+              <li>Esercizio avanzato — usalo solo se hai una buona base di forza (1,5× il peso corporeo in squat).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+      <!-- P15 -->
+      <div class="ex-card high" id="ex-pal-jump-squat" onclick="toggle(this)">
+        <div class="ex-top">
+          <div class="ex-icon">💥</div>
+          <div>
+            <div class="ex-name">Jump Squat con Carico</div>
+            <div class="ex-sub">Potenza con sovraccarico · Forza-velocità</div>
+          </div>
+        </div>
+        <div class="ex-tags">
+          <span class="tag">Manubri / Trap Bar</span>
+          <span class="tag">Carico leggero (20–30% 1RM)</span>
+        </div>
+        <div class="ex-dose">
+          <div class="dose-item"><span class="dose-label">Serie</span><span class="dose-val">4</span></div>
+          <div class="dose-item"><span class="dose-label">Ripetizioni</span><span class="dose-val">5</span></div>
+          <div class="dose-item"><span class="dose-label">Recupero</span><span class="dose-val">2–3 min</span></div>
+        </div>
+        <div class="ex-body">
+          <div class="ex-desc">
+            Manubri ai fianchi (o trap bar). Mezzo squat e <strong>salto verticale massimale</strong>. Atterraggio morbido, breve resetting, e rip successiva. <strong>Carico leggero</strong> (20–30% del massimale di squat): la priorità è la <strong>velocità di esecuzione</strong>, non il peso.
+          </div>
+          <div>
+            <div class="tips-title">Cues tecnici</div>
+            <ul class="tips">
+              <li>Se rallenti, il carico è troppo: togli peso.</li>
+              <li>Trap bar > manubri: posizione più sicura per la schiena.</li>
+              <li>Esercizio "ponte" tra forza pura e pliometria pura.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="ex-chevron"><span>▾</span> dettagli</div>
+      </div>
+
+    </div>
+    </div><!-- /ex-grid-wrap -->
+  </div>
+
+  <!-- ══ SESSIONI PALESTRA ══ -->
+  <div class="sessions-section" id="sessions-section-palestra">
+    <div class="sessions-header" onclick="toggleSessionsSection('sessions-section-palestra')">
+      <div class="sessions-header-icon">📋</div>
+      <div class="sessions-header-info">
+        <div class="sessions-header-label">Allenamenti pronti</div>
+        <div class="sessions-header-title">Esempi di sessione · Palestra</div>
+      </div>
+      <div class="sessions-header-chevron">▾</div>
+    </div>
+    <div class="sessions-body-wrap">
+    <div class="sessions-body">
+    <div class="sessions-hint">💡 Tocca un esercizio all'interno di una sessione per saltare direttamente alla sua spiegazione</div>
+    <div class="sessions-grid">
+
+      <!-- Sessione P1 -->
+      <div class="session-card" onclick="toggleSession(this)">
+        <div class="session-header">
+          <div class="session-type">Sessione P1</div>
+          <div class="session-name">Forza Generale</div>
+          <div class="session-meta">⏱ ~60 min &nbsp;·&nbsp; 1–2×/settimana · lontano dalla partita (≥48h)</div>
+          <div class="session-chevron"><span>▾</span> mostra sessione</div>
+        </div>
+        <div class="session-body">
+          <div class="session-step" data-ref="ex-pal-glute-bridge" onclick="goToExercise('ex-pal-glute-bridge', event)">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <div class="step-name">Glute Bridge — Attivazione</div>
+              <div class="step-detail">2 × 15 · recupero 30" — pre-attivazione glutei</div>
+            </div>
+            <span class="step-pill sp-low">Bassa</span>
+          </div>
+          <div class="session-step" data-ref="ex-pal-back-squat" onclick="goToExercise('ex-pal-back-squat', event)">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <div class="step-name">Back Squat</div>
+              <div class="step-detail">4 × 6–8 · recupero 2–3 min — esercizio chiave</div>
+            </div>
+            <span class="step-pill sp-med">Media</span>
+          </div>
+          <div class="session-step" data-ref="ex-pal-rdl" onclick="goToExercise('ex-pal-rdl', event)">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <div class="step-name">Stacco Rumeno (RDL)</div>
+              <div class="step-detail">4 × 8–10 · recupero 2 min — catena posteriore</div>
+            </div>
+            <span class="step-pill sp-med">Media</span>
+          </div>
+          <div class="session-step" data-ref="ex-pal-affondi" onclick="goToExercise('ex-pal-affondi', event)">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <div class="step-name">Affondi Camminati con Manubri</div>
+              <div class="step-detail">3 × 10/gamba · recupero 90" — accessorio unilaterale</div>
+            </div>
+            <span class="step-pill sp-med">Media</span>
+          </div>
+          <div class="session-step" data-ref="ex-pal-plank" onclick="goToExercise('ex-pal-plank', event)">
+            <div class="step-num">05</div>
+            <div class="step-content">
+              <div class="step-name">Plank Frontale + Laterale</div>
+              <div class="step-detail">3 × (30–45" + 20–30"/lato) · rec. 45" — finisher core</div>
+            </div>
+            <span class="step-pill sp-low">Bassa</span>
+          </div>
+          <div class="session-note">
+            <strong>💡 Quando usarla:</strong> giorno chiave di forza, a metà settimana, lontano dalla partita. Almeno 48h prima dell'impegno agonistico per recuperare il sistema nervoso.
+          </div>
+          <div class="session-note">
+            <strong>🔧 Progressione carichi:</strong> parti col 60–65% del tuo massimale (1RM) e aumenta di 2,5–5 kg ogni settimana, finché mantieni la tecnica perfetta. Se la qualità cala, fermati: la forma viene prima del carico.
+          </div>
+        </div>
+      </div>
+
+      <!-- Sessione P2 -->
+      <div class="session-card" onclick="toggleSession(this)">
+        <div class="session-header">
+          <div class="session-type">Sessione P2</div>
+          <div class="session-name">Potenza & Pliometria</div>
+          <div class="session-meta">⏱ ~45 min &nbsp;·&nbsp; 1×/settimana · solo riposato · NON il giorno prima della partita</div>
+          <div class="session-chevron"><span>▾</span> mostra sessione</div>
+        </div>
+        <div class="session-body">
+          <div class="session-step" data-ref="ex-mobilita" onclick="goToExercise('ex-mobilita', event)">
+            <div class="step-num">01</div>
+            <div class="step-content">
+              <div class="step-name">Mobilità Dinamica (warm-up)</div>
+              <div class="step-detail">10' continui — preparazione articolare obbligatoria</div>
+            </div>
+            <span class="step-pill sp-low">Bassa</span>
+          </div>
+          <div class="session-step" data-ref="ex-pal-deadbug" onclick="goToExercise('ex-pal-deadbug', event)">
+            <div class="step-num">02</div>
+            <div class="step-content">
+              <div class="step-name">Dead Bug — Pre-attivazione core</div>
+              <div class="step-detail">2 × 10/lato · recupero 30"</div>
+            </div>
+            <span class="step-pill sp-low">Bassa</span>
+          </div>
+          <div class="session-step" data-ref="ex-pal-broad-jump" onclick="goToExercise('ex-pal-broad-jump', event)">
+            <div class="step-num">03</div>
+            <div class="step-content">
+              <div class="step-name">Broad Jump</div>
+              <div class="step-detail">4 × 5 · recupero 90" — esplosività orizzontale</div>
+            </div>
+            <span class="step-pill sp-high">Alta</span>
+          </div>
+          <div class="session-step" data-ref="ex-pal-box-jump" onclick="goToExercise('ex-pal-box-jump', event)">
+            <div class="step-num">04</div>
+            <div class="step-content">
+              <div class="step-name">Box Jump</div>
+              <div class="step-detail">4 × 5 · recupero 2 min — esplosività verticale</div>
+            </div>
+            <span class="step-pill sp-high">Alta</span>
+          </div>
+          <div class="session-step" data-ref="ex-pal-bulgarian-jump" onclick="goToExercise('ex-pal-bulgarian-jump', event)">
+            <div class="step-num">05</div>
+            <div class="step-content">
+              <div class="step-name">Bulgarian Split Squat Saltato</div>
+              <div class="step-detail">3 × 6/gamba · recupero 2 min — pliometria monopodale</div>
+            </div>
+            <span class="step-pill sp-high">Alta</span>
+          </div>
+          <div class="session-step" data-ref="ex-pal-hip-thrust" onclick="goToExercise('ex-pal-hip-thrust', event)">
+            <div class="step-num">06</div>
+            <div class="step-content">
+              <div class="step-name">Hip Thrust con Bilanciere</div>
+              <div class="step-detail">3 × 8 · recupero 2 min — chiusura forza</div>
+            </div>
+            <span class="step-pill sp-med">Media</span>
+          </div>
+          <div class="session-note">
+            <strong>⚠️ Quando usarla:</strong> 1 volta a settimana al massimo, <strong>mai</strong> il giorno prima di una partita o di una sessione di sprint. La pliometria stressa moltissimo tendini e sistema nervoso — servono 48–72h di recupero.
+          </div>
+          <div class="session-note">
+            <strong>🔧 Logica della sequenza:</strong> prima la pliometria (sistema nervoso fresco = massima qualità di salto), poi la forza tradizionale (hip thrust) per chiudere la seduta accumulando volume sul muscolo. Se inverti l'ordine, la pliometria diventa scarsa e inutile.
+          </div>
+          <div class="session-note">
+            <strong>💡 Regola d'oro pliometria:</strong> se senti che salti meno alto rispetto alla prima serie, <strong>fermati</strong>. Stai allenando coordinazione errata. La qualità è tutto.
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /sessions-grid -->
+    </div><!-- /sessions-body -->
+    </div><!-- /sessions-body-wrap -->
+  </div><!-- /sessions-section Palestra -->
+
+    </div><!-- /category-body Palestra -->
+  </div><!-- /category Palestra -->
 
 </main>
 
@@ -2927,8 +3682,8 @@
     animatePanel(body, !isOpen);
   }
 
-  function toggleSessionsSection() {
-    const sec = document.getElementById('sessions-section');
+  function toggleSessionsSection(id) {
+    const sec = document.getElementById(id || 'sessions-section');
     const wrap = sec.querySelector('.sessions-body-wrap');
     const isOpen = sec.classList.contains('open');
     sec.classList.toggle('open');
